@@ -5,8 +5,11 @@
 // http://opensource.org/licenses/MIT>, at your option. This file may not be
 // copied, modified, or distributed except according to those terms.
 
+#[cfg(target_arch = "wasm32")]
+use core::arch::wasm32;
+#[cfg(target_arch = "wasm64")]
+use core::arch::wasm64 as wasm32;
 use core::{
-    arch::wasm32,
     sync::atomic::{AtomicI32, Ordering},
 };
 use std::time::{Duration, Instant};

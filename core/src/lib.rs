@@ -51,6 +51,7 @@
     ),
     feature(stdarch_wasm_atomic_wait)
 )]
+#![cfg_attr(all(feature = "nightly", target_arch = "wasm64", target_feature = "atomics"), feature(simd_wasm64))]
 
 mod parking_lot;
 mod spinwait;
